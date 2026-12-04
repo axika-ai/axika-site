@@ -60,7 +60,12 @@ h1{margin:26px 0 0;font:var(--fw-light) clamp(34px,4.2vw,64px)/1.04 var(--font-d
 /* footer — matches the landing page */
 .dark{background:var(--n-900);color:var(--n-0)}
 footer{border-top:1px solid rgba(255,255,255,.18)}
-.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:clamp(44px,5vw,72px) 0 clamp(28px,3vw,44px)}
+/* Brand left, link columns centred as a group, badge right. */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto) minmax(0,1fr);gap:32px clamp(48px,6vw,120px);padding:clamp(44px,5vw,72px) 0 clamp(28px,3vw,44px)}
+/* The badge is as tall as a heading plus two link rows, so its top lines up with
+   the logo and headings and its bottom with the last link row. */
+.fbadge{justify-self:end}
+.fbadge img{display:block;width:auto;height:calc(var(--fs-11) + 18px + 2 * 1.4 * var(--fs-14) + 11px)}
 .fgrid h4{font:var(--fw-semibold) var(--fs-11)/1 var(--font-text);letter-spacing:var(--tr-label);text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 18px}
 .flist{display:flex;flex-direction:column;gap:11px}
 .flist a,.flist span{font:var(--fw-regular) var(--fs-14)/1.4 var(--font-text);color:rgba(255,255,255,.8)}
@@ -71,5 +76,4 @@ footer{border-top:1px solid rgba(255,255,255,.18)}
 .fbot a:hover{color:var(--n-0)}
 .logo.inv span{border-color:rgba(255,255,255,.6);color:var(--n-0)}
 .fbot .tagfoot{text-transform:uppercase;letter-spacing:.12em}
-@media(max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:24px}.fgrid>div:first-child,.fbadge{grid-column:1/-1}.fbadge{justify-self:start}}
